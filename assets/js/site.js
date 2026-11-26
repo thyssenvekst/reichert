@@ -6,6 +6,8 @@
     var h = kopf.getBoundingClientRect().bottom;
     document.documentElement.style.setProperty("--kopf-h", Math.max(h, 0) + "px");
   }
+  kopfHoehe();
+  window.addEventListener("resize", kopfHoehe);
   if (menueKnopf && nav) {
     menueKnopf.addEventListener("click", function () {
       var offen = nav.classList.toggle("offen");
@@ -16,7 +18,7 @@
     });
   }
   var gruppenKnopf = document.querySelector(".nav__knopf");
-  var menue = document.getElementById("rechtsgebiete-menue");
+  var menue = document.getElementById("weitere-menue");
   function schliessen() {
     if (!menue) return;
     menue.classList.remove("offen");
@@ -32,16 +34,5 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && menue.classList.contains("offen")) { schliessen(); gruppenKnopf.focus(); }
     });
-  }
-  var ziele = document.querySelectorAll(".zeigen");
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (eintraege) {
-      eintraege.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add("sichtbar"); io.unobserve(e.target); }
-      });
-    }, { rootMargin: "0px 0px -8% 0px" });
-    ziele.forEach(function (z) { io.observe(z); });
-  } else {
-    ziele.forEach(function (z) { z.classList.add("sichtbar"); });
   }
 })();
