@@ -35,4 +35,8 @@
       if (e.key === "Escape" && menue.classList.contains("offen")) { schliessen(); gruppenKnopf.focus(); }
     });
   }
+  // Menü per Escape schließen
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && nav && nav.classList.contains("offen")) { menueKnopf.click(); menueKnopf.focus(); }
+  });
 })();
